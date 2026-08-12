@@ -16,8 +16,7 @@ public class General_Action_Layout {
 
     //STEP02// Set up string values for later form filling action
     /* This entails
-    Declare Browser optíons and setup for use
-    Declare webDriver with browser options
+    Declare Test case specific information username password etc. for later use on forms and such
      */
 
     //STEP03// Open a webSite by direct command (THIS CAN BE A GLOBAL METHOD)
@@ -52,11 +51,24 @@ public class General_Action_Layout {
 
     //STEP06// Click a button to send the form and possibly that  causes a reaction (e.g. directing new page install)
     /* This entails
-        Using webpage specific xPath values to select correct fields to fill with matching string variables values into
+        Clicking the button related to the Xpath strings set for this button
+        if the result is expected to be a new page to open:
+        Confirming the page is downloaded and displayed and also diffirently than other possible confirmation for the
+        same page elements correct display check the case-STEP specific page properties are present on the page
+        (confirmation requesres URL specific Xpath statement)
+        Printing console info text for stage completion
+     */
+
+    //STEP07// Click a button to open up a new page (THIS CAN BE A GLOBAL METHOD)
+    /* This entails
+        Clicking the button related to the Xpath strings set for this button
+        Confirming the page is downloaded and displayed and also diffirently than other possible confirmation for the
+        same page elements correct display check the case-STEP specific page properties are present on the page
+        (confirmation requesres URL specific Xpath statement)
         Printing console info text for stage completion
 
-
      */
+
 
 
     //----------------------------------------------------------------------------------
