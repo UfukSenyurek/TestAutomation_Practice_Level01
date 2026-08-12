@@ -1,4 +1,4 @@
-package com.UfukS.Trials;
+package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
 public class General_Action_Layout {
 
@@ -25,7 +25,7 @@ public class General_Action_Layout {
         Giving appropriate waiting time to downloading
         --Check for possible distributions from the browser such as pop-ups asking for local device access
         permissions and such
-        Confirming the page is installed and displayed
+        Confirming the page is loaded and displayed
         (confirmation is URL specific Xpath statement)
         Printing console info text for stage completion
 
@@ -49,7 +49,7 @@ public class General_Action_Layout {
 
      */
 
-    //STEP06// Click a button to send the form and possibly that  causes a reaction (e.g. directing new page install)
+    //STEP06// Click a button to send the form and possibly that  causes a reaction (e.g. directing new page load)
     /* This entails
         Clicking the button related to the Xpath strings set for this button
         if the result is expected to be a new page to open:
@@ -79,8 +79,8 @@ public class General_Action_Layout {
      Proposition 1: (CHECK_STATE_PAGE)
      A Global method that will accept some parameters to check currently displayed pages url/and Xpaths
 
-     Proposition 2:  (CHECK_INSTALLING_PAGE)
-     A Global method for give wait to the browser after any type of new page installing resulting action, it will accept
+     Proposition 2:  (CHECK_LOADING_PAGE)
+     A Global method for give wait to the browser after any type of new page loading resulting action, it will accept
      parameters for waiting conditions
      Will check for any generic disruptions from the browser such as permission asking or warnings for unsafe websites
      or capthca's etc.
@@ -92,17 +92,18 @@ public class General_Action_Layout {
 
      Proposition 4: (DO_ACTION_CLICK)
      A Global method to the do a click action on a given Xpath info and check intended result
-     It should use 'CHECK_INSTALLING_PAGE' and 'CHECK_STATE_PAGE' method in itself for confirming of
+     It should use 'CHECK_LOADING_PAGE' and 'CHECK_STATE_PAGE' method in itself for confirming of
      click actions results
      note: it should selectively do so the use-cases of CHECK methods should be optional by parameters
      Example: if the click action is intended to create a page it should use
-     'CHECK_INSTALLING_PAGE' and 'CHECK_STATE_PAGE' but if it's not a button for opening a new page it should only use
+     'CHECK_LOADING_PAGE' and 'CHECK_STATE_PAGE' but if it's not a button for opening a new page it should only use
      'CHECK_STATE_PAGE' the 'CHECK_UNWANTED' methods use should be optional as well
 
      Proposition 5: (DO_ACTION_GOTO_URL)
-     A Global method for installing a page directly will accept a page info for the installing command
-     It will employ CHECK_INSTALLING_PAGE and CHECK_STATE_PAGE methods the CHECK_UNWANTED methods use
+     A Global method for loading a page directly will accept a page info for the loading command
+     It will employ CHECK_LOADING_PAGE and CHECK_STATE_PAGE methods the CHECK_UNWANTED methods use
      will be optional
+
 
      Proposition 6: (DO_ACTION_FILL_FIELD)
      A Global method will accept 3 parameters (string xPath,string fillingValue,bool isAdditive )
@@ -136,7 +137,7 @@ public class General_Action_Layout {
 
      Proposition 1: (INFO_CLASS_PAGE_PROFILE)
      I think since all new page loading actions either be direct installation commands by the code or result of a button
-     click action etc. it is required to check if the installed new page is the one intended and if its
+     click action etc. it is required to check if the loaded new page is the one intended and if its
      correctly displayed Hence I think a generalized method for current page confirmation is in order, and it should
      accept a INFO_CLASS_PAGE_PROFILE parameter This INFO_CLASS_PAGE_PROFILE must have the desired url and the
      page_Confirmation_Xpath variable for confirmation purposes If the INFO-CLASS-PAGE-PROFILE doesn't have a url info
@@ -150,7 +151,7 @@ public class General_Action_Layout {
      (not copied only referenced) for further possible usage
 
 
-    Proposition 2: (INFO_CLASS_CASE_STATE_LOCAL)
+    Proposition 2: (INFO_CLASS_CASE_STATE)
     An info class that will hold the current desired pages info class and the in use webDriver info etc.
     (it can have a builder and destroyer for the webdriver)
 

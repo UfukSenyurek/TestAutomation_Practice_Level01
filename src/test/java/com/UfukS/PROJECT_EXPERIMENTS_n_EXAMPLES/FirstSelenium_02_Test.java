@@ -1,4 +1,4 @@
-package com.UfukS.Trials;
+package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

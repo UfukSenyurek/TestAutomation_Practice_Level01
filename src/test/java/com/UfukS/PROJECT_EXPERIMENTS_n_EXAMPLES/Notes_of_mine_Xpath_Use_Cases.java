@@ -1,6 +1,6 @@
-package com.UfukS.Trials;
+package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
-public class Xpath_Use_Case_Notes_of_mine {
+public class Notes_of_mine_Xpath_Use_Cases {
 
 
 

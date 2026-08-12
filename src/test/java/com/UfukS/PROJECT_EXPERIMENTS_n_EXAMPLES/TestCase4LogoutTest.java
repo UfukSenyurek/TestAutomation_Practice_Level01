@@ -1,4 +1,4 @@
-package com.UfukS.Trials;
+package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -20,7 +20,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * 4. 'Signup / Login' butonuna tıklayın
  * 5. 'Login to your account' yazısının görünür olduğunu doğrulayın
  * 6. Geçerli e-posta adresi ve şifre girin
- * 7. 'login' butonuna tıklayın
+ * 7. 'login' butonuna tıklayın  analyse
  * 8. 'Logged in as username' yazısının görünür olduğunu doğrulayın
  * 9. 'Logout' butonuna tıklayın
  * 10. Kullanıcının login sayfasına yönlendirildiğini doğrulayın
