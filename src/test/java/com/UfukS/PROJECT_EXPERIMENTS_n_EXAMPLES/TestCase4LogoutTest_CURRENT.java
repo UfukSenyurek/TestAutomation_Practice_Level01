@@ -1,35 +1,25 @@
 package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
+import com.GLOBAL_ENUM.ENUM_Check_Condition;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import com.GLOBAL_INFO.INFO_CLASS_PAGE_PROFILE ;
 
-/**
- * EGEMSOFT Test Otomasyon Ödevi
- *
- * Görev: Test Case 4 - Logout User (Kullanıcı Çıkış Testi)
- * Site: http://automationexercise.com
- *
- * Lütfen aşağıdaki 10 adımı Selenium kütüphanesini kullanarak kodlayınız:
- *
- * 1. Tarayıcıyı başlatın (Launch browser)
- * 2. 'http://automationexercise.com' adresine gidin
- * 3. Ana sayfanın başarıyla görüntülendiğini doğrulayın (Verify home page is visible)
- * 4. 'Signup / Login' butonuna tıklayın
- * 5. 'Login to your account' yazısının görünür olduğunu doğrulayın
- * 6. Geçerli e-posta adresi ve şifre girin
- * 7. 'login' butonuna tıklayın  analyse
- * 8. 'Logged in as username' yazısının görünür olduğunu doğrulayın
- * 9. 'Logout' butonuna tıklayın
- * 10. Kullanıcının login sayfasına yönlendirildiğini doğrulayın
- Ufuk Senyurek (egemsoft calisani)icin odev asagidaki gibidir
- */
+
 public class TestCase4LogoutTest_CURRENT {
 
     @Test
     public void testLogoutUser() {
+
+        INFO_CLASS_PAGE_PROFILE pageProfile_PageMain = new INFO_CLASS_PAGE_PROFILE();
+
+        pageProfile_PageMain.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("Page_self", ENUM_Check_Condition.ALL )) ;
+        INFO_CLASS_PAGE_PROFILE.Page_search_Pair pageProfile_PageMain_Page_self =  pageProfile_PageMain.GetCorrectPair("Page_self");
+
+
 
         System.out.println("---  TestCase4LogoutTest initiating ---\n====================================\n");
 

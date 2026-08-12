@@ -1,6 +1,56 @@
 package com.GLOBAL_INFO;
+import com.GLOBAL_ENUM.ENUM_Identification_Method ;
+import com.GLOBAL_ENUM.ENUM_Check_Condition;
+
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class INFO_CLASS_PAGE_PROFILE {
+
+    /* a public, instance‑level field – every object can
+       have its own URL and your test scripts can read/write it. */
+    public String URL;
+
+    /** Ordered list of element identification pairs. */
+    public List<PageIdentifier> PageIdentifiers = new ArrayList<>();
+
+
+    public Page_search_Pair GetCorrectPair(String Identifier_Type) {
+
+
+        return (Page_search_Pair) PageIdentifiers.get(0).Search_Pair;
+    }
+
+    public static class PageIdentifier {
+
+        public final String Identifier_Type ;
+        public final ENUM_Check_Condition Check_Condition;
+        public List<Page_search_Pair> Search_Pair = new ArrayList<>(); ;
+
+        public PageIdentifier(String Identifier_Type,ENUM_Check_Condition Check_Condition ) {
+            this.Identifier_Type = Identifier_Type ;
+            this.Check_Condition = Check_Condition;
+            this.Search_Pair = Search_Pair;
+        }
+
+    }
+
+    public static class Page_search_Pair {
+        public final ENUM_Identification_Method method;
+        public final String searchKey;
+
+        public Page_search_Pair(ENUM_Identification_Method method, String searchKey) {
+            this.method = method;
+            this.searchKey = searchKey;
+        }
+    }
+
+
+    /* the constructor prints the banner once per object. */
+    public INFO_CLASS_PAGE_PROFILE() {
+        System.out.println("---  GLOBAL info is avaliable ---\n====================================\n");
+    }
 }
 
    /* Note for AI Give me comment for all propositions separately add insights and warnings if there are
