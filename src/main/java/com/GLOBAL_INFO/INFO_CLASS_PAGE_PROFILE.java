@@ -1,6 +1,6 @@
 package com.GLOBAL_INFO;
-import com.GLOBAL_ENUM.ENUM_Identification_Method ;
-import com.GLOBAL_ENUM.ENUM_Check_Condition;
+import com.GLOBAL_ENUM.LocatorType;
+import com.GLOBAL_ENUM.CheckCondition;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,31 +16,45 @@ public class INFO_CLASS_PAGE_PROFILE {
     public List<PageIdentifier> PageIdentifiers = new ArrayList<>();
 
 
-    public Page_search_Pair GetCorrectPair(String Identifier_Type) {
+    public List<Page_search_Pair> GetCorrectPair(String search_for_Identifier_Type) {
+
+        for (PageIdentifier item : PageIdentifiers) {
+            if (item.Identifier_Name.startsWith(search_for_Identifier_Type)) {
+                return item.Search_Pair_List;
+            }
+        }
+            return  null;
 
 
-        return (Page_search_Pair) PageIdentifiers.get(0).Search_Pair;
     }
 
     public static class PageIdentifier {
 
-        public final String Identifier_Type ;
-        public final ENUM_Check_Condition Check_Condition;
-        public List<Page_search_Pair> Search_Pair = new ArrayList<>(); ;
+        public final String Identifier_Name ;
+        public final CheckCondition Check_Condition;
+        public String Identifier_EXPLANATION ="";
+        public List<Page_search_Pair> Search_Pair_List = new ArrayList<>();
 
-        public PageIdentifier(String Identifier_Type,ENUM_Check_Condition Check_Condition ) {
-            this.Identifier_Type = Identifier_Type ;
+
+        public PageIdentifier(String Identifier_Name, CheckCondition Check_Condition, String Identifier_EXPLANATION ) {
+            this.Identifier_Name = Identifier_Name ;
             this.Check_Condition = Check_Condition;
-            this.Search_Pair = Search_Pair;
+            this.Identifier_EXPLANATION = Identifier_EXPLANATION;
+            this.Search_Pair_List = Search_Pair_List;
+        }
+        public PageIdentifier(String Identifier_Name, CheckCondition Check_Condition ) {
+            this.Identifier_Name = Identifier_Name ;
+            this.Check_Condition = Check_Condition;
+            this.Search_Pair_List = Search_Pair_List;
         }
 
     }
 
     public static class Page_search_Pair {
-        public final ENUM_Identification_Method method;
+        public final LocatorType method;
         public final String searchKey;
 
-        public Page_search_Pair(ENUM_Identification_Method method, String searchKey) {
+        public Page_search_Pair(LocatorType method, String searchKey) {
             this.method = method;
             this.searchKey = searchKey;
         }

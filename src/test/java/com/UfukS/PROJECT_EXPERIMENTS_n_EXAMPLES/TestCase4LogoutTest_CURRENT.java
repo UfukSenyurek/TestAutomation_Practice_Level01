@@ -1,6 +1,7 @@
 package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
-import com.GLOBAL_ENUM.ENUM_Check_Condition;
+import com.GLOBAL_ENUM.CheckCondition;
+import com.GLOBAL_ENUM.LocatorType;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -8,18 +9,42 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import com.GLOBAL_INFO.INFO_CLASS_PAGE_PROFILE ;
 
+import java.util.List;
+
 
 public class TestCase4LogoutTest_CURRENT {
 
     @Test
     public void testLogoutUser() {
 
-        INFO_CLASS_PAGE_PROFILE pageProfile_PageMain = new INFO_CLASS_PAGE_PROFILE();
+        INFO_CLASS_PAGE_PROFILE pageProfile_HomePage = new INFO_CLASS_PAGE_PROFILE();
 
-        pageProfile_PageMain.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("Page_self", ENUM_Check_Condition.ALL )) ;
-        INFO_CLASS_PAGE_PROFILE.Page_search_Pair pageProfile_PageMain_Page_self =  pageProfile_PageMain.GetCorrectPair("Page_self");
+        pageProfile_HomePage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("HomePage_Natural", CheckCondition.ALL )) ;
+        List<INFO_CLASS_PAGE_PROFILE.Page_search_Pair> HomePage_HomePage_Natural =  pageProfile_HomePage.GetCorrectPair("HomePage_Natural");
+        HomePage_HomePage_Natural.add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//a[1]"));// the img
+        HomePage_HomePage_Natural.add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//a[2]"));// the orange home icon
+
+        //------------
+        pageProfile_HomePage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("Login_Button", CheckCondition.ANY )) ;
+        pageProfile_HomePage.GetCorrectPair("Login_Button").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//li[1]"));
+        //------------
+        pageProfile_HomePage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("HomePage_AfterLogin", CheckCondition.ANY )) ;
+        pageProfile_HomePage.GetCorrectPair("HomePage_AfterLogin").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//li[2]"));
+
+        //------------------------------------------------------------------------------------------------------------
+        INFO_CLASS_PAGE_PROFILE pageProfile_LoginPage = new INFO_CLASS_PAGE_PROFILE();
+
+        pageProfile_LoginPage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("LoginPage_Natural", CheckCondition.ALL )) ;
+        pageProfile_LoginPage.GetCorrectPair("LoginPage_Natural").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//div[1]"));
+        //------------
+        pageProfile_LoginPage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("LoginPage_FORM_is_present", CheckCondition.ALL )) ;
+        pageProfile_LoginPage.GetCorrectPair("LoginPage_FORM_is_present").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//div[2]"));
 
 
+
+
+
+        //-----------------------------------------------------------------------------------------------------------------------------------------------------
 
         System.out.println("---  TestCase4LogoutTest initiating ---\n====================================\n");
 
@@ -28,7 +53,7 @@ public class TestCase4LogoutTest_CURRENT {
         options.addArguments("--start-maximized");
 
 
-        WebDriver driver = new ChromeDriver(options);  // STEP 01
+        WebDriver driver = new ChromeDriver(options);  // STEP 01  un utilized
 
         String userName = "ufukSenyurek";
         String userMailName = "ufuksenyurek@outlook.com";
