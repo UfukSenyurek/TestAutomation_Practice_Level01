@@ -40,6 +40,8 @@ public class TestCase4LogoutTest_CURRENT {
         pageProfile_LoginPage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("LoginPage_FORM_is_present", CheckCondition.ALL )) ;
         pageProfile_LoginPage.GetCorrectPair("LoginPage_FORM_is_present").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//div[2]"));
 
+        //-----------------------------------------------------------------------------------------------------------------------------------------------------
+
 
 
 
