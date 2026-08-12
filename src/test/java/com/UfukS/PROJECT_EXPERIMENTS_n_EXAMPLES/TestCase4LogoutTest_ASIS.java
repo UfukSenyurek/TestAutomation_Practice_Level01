@@ -26,7 +26,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * 10. Kullanıcının login sayfasına yönlendirildiğini doğrulayın
  Ufuk Senyurek (egemsoft calisani)icin odev asagidaki gibidir
  */
-public class TestCase4LogoutTest {
+public class TestCase4LogoutTest_ASIS {
 
     @Test
     public void testLogoutUser() {
