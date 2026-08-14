@@ -1,5 +1,6 @@
 package com.GLOBAL_METHOD;
 
+import com.GLOBAL_ENUM.CheckCondition;
 import com.GLOBAL_ENUM.Locator;
 import com.GLOBAL_ENUM.LocatorType;
 import com.GLOBAL_INFO.PageProfile;
@@ -16,6 +17,10 @@ public class CHECK_STATE_PAGE {
     public boolean CHECK_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent ,Boolean usePreExistingWebElement, Boolean updatePreExistingWebElement) {
         return CHECK_STATE_PAGE (driver,thePage,desiredIdentifierComponent,usePreExistingWebElement,updatePreExistingWebElement,false);
     }
+    // NOTE usePreExistingWebElement makes use of the preexisting webelements if some not present finds the missing ones
+    // to use yet it wont update them to be further present and if it finds a preset one to be false it won't
+    // correct it hold and catch fire
+    // NOTE updatePreExistingWebElement this one both creates missing webElements in the presets and
     public boolean CHECK_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent, Boolean usePreExistingWebElement,  Boolean updatePreExistingWebElement, boolean printWebElementUpdates ) {
 
         UiComponent theComponent = thePage.getComponent("desiredIdentifierComponent");
@@ -33,25 +38,112 @@ public class CHECK_STATE_PAGE {
             }
         }
         else
-        {   //Creates a copy and finds the web elements later  WON'T UPDATE ANTY OF THE ORIGINAL
-            // FULLY newly found WEB ELEMENTS are in use
-            UiComponent copyOfTheComponent = new UiComponent(theComponent,false);
-            theComponent = UPDATE_LOCATOR_ELEMENT(driver,copyOfTheComponent,printWebElementUpdates);
+        {
+            if(updatePreExistingWebElement)
+            {
+                //TO-DO
+                // This reWrites all the elements from scratch
+               // theComponent.
+                //theComponent = UPDATE_LOCATOR_ELEMENT(driver,theComponent,printWebElementUpdates);
+
+            }
+            else
+            {
+                //Creates a copy and finds the web elements later  WON'T UPDATE ANTY OF THE ORIGINAL
+                // FULLY newly found WEB ELEMENTS are in use
+                UiComponent copyOfTheComponent = new UiComponent(theComponent,false);
+                theComponent = UPDATE_LOCATOR_ELEMENT(driver,copyOfTheComponent,printWebElementUpdates);
+            }
+
+
         }
+
+        boolean hasElenemet = false;
+        WebElement newWebElement;
 
         for (Locator loc : theComponent.getLocators()) {
 
-            if (loc.hasAquiredWebElement()) {
-                System.out.printf("Classic For‑Each – %s:%s → %s%n",
-                        loc.type(), loc.value(),
-                        loc.getAquiredWebElement() /* .getTagName() … */);
-            } else {
-                System.out.printf("Classic For‑Each – %s:%s → NO ELEMENT%n",
-                        loc.type(), loc.value());
+            hasElenemet = loc.getAquiredWebElement().isDisplayed() ;
+
+
+            if (hasElenemet == false)
+            {
+                if (usePreExistingWebElement)
+                {
+                    System.out.printf("THE PRESET FOR THE WEB-ELEMENT WERE FALSE – %s:%s → %s%n",
+                            loc.type(), loc.value(),
+                            loc.getAquiredWebElement() /* .getTagName() … */);
+
+
+                    // Checks for a new element search as a safeguarding operation
+                    newWebElement= findWebElementByType(driver,loc.type(),loc.value()) ;
+
+                    if (! (loc.getAquiredWebElement().equals(newWebElement) ) )
+                    {
+                        System.out.printf("THE PRESET ELEMENT IS NOT SAME WITH THE NEWLY FOUND ONE, OLD ONE: – %s:%s → %s%n",
+                                loc.type(), loc.value(),
+                                loc.getAquiredWebElement()/* .getTagName() … */);
+                        System.out.printf("NEWLY FOUND ONE: – %s:%s → %s%n",
+                                loc.type(), loc.value(),
+                                newWebElement/* .getTagName() … */);
+                    }
+
+
+                    hasElenemet = newWebElement.isDisplayed();
+                    if (hasElenemet =true )
+                    {
+
+                        System.out.printf("THE CORRECT FOR THE WEB-ELEMENT BEEN FOUND AND IS_DISPLAYED – %s:%s → %s%n",
+                                loc.type(), loc.value(),
+                                newWebElement/* .getTagName() … */);
+
+                        if(updatePreExistingWebElement)
+                        {
+
+                            loc.setAquiredWebElement(newWebElement );
+                            System.out.printf("THE NEW ELEMENT ACCEPTED usePreExistingWebElement var is true  AND " +
+                                            "THE OLD WEB-ELEMENT GET UPDATED WITH THE NEW ONE – %s:%s → %s%n",
+                                    loc.type(), loc.value(),
+                                    newWebElement/* .getTagName() … */);
+                            hasElenemet = true;
+
+                        } else
+                        {
+                            System.out.printf("THE NEW ELEMENT FOUND BUT NOT ACCEPTED usePreExistingWebElement var is true " +
+                                            "BUT updatePreExistingWebElement is false" +
+                                            " – %s:%s → %s%n",
+                                    loc.type(), loc.value(),
+                                    newWebElement/* .getTagName() … */);
+
+                            hasElenemet = false;
+
+
+                        }
+
+
+
+                    }
+                    else if (! (loc.getAquiredWebElement().equals(newWebElement) )){
+                        System.out.printf("NEWLY FOUND ONE ALSO DONT WORK : – %s:%s → %s%n",
+                                loc.type(), loc.value(),
+                                newWebElement/* .getTagName() … */);
+                    }
+
+                }
+            }
+            if ( hasElenemet==false & theComponent.getCondition()== CheckCondition.ALL  ){
+                System.out.printf("ERROR NOT ALL LOCATORS ARE IS_DISPLAYED");
+                return  false;
+            }
+            if (hasElenemet == true & (theComponent.getCondition()== CheckCondition.ANY )){
+                System.out.printf("SUCCESS ANY ONE LOCATORS IS IS_DISPLAYED");
+                return  true;
             }
 
         }
 
+        // theComponent.getCondition()== CheckCondition.ALL AND in th for no iteration turn out to be false
+        System.out.printf("SUCCESS ALL LOCATORS ARE IS_DISPLAYED");
         return true;
 
     }
