@@ -5,6 +5,10 @@ public enum LocatorType {
     ID,
     CSS,
     NAME,
-    CLASS_NAME
+    CLASS_NAME,
+    TAG_NAME,
+    LINK_TEXT,
+    PARTIAL_LINK_TEXT
+
 
 }

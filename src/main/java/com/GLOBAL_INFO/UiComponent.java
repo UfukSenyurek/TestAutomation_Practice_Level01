@@ -5,6 +5,8 @@ import com.GLOBAL_ENUM.LocatorType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+
 public class UiComponent {
     private final String name;
     private final CheckCondition condition;
@@ -13,6 +15,30 @@ public class UiComponent {
         this.name = name;
         this.condition = condition;
     }
+    // --- Copy Constructor ---
+    public UiComponent(UiComponent original) {
+        this(original, true);          // default: “keep the WebElement”
+    }
+    public UiComponent(UiComponent original, boolean keepAquiredWebElement) {
+        // 1. copy primitive / immutable fields
+        this.name        = original.name;          // final field
+        this.condition   = original.condition;     // final field
+
+        // 2. deep‑copy the list of locators
+        original.locators.forEach(l -> {
+            Locator copy;
+            if (keepAquiredWebElement) {
+                // share the same WebElement reference
+                copy = new Locator(l.type(), l.value(),
+                        new AtomicReference<>(l.getAquiredWebElement()));
+            } else {
+                // do NOT copy the WebElement – start with “null”
+                copy = new Locator(l.type(), l.value());
+            }
+            this.locators.add(copy);
+        });
+    }
+
     // --- Semantic Locator Helpers ---
 
 
