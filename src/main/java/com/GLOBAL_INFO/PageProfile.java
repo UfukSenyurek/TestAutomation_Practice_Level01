@@ -8,7 +8,8 @@ public class PageProfile {
     private String url;
 
 
-    // LinkedHashMap preserves insertion order while allowing O(1) instant lookups
+    // LinkedHashMap preserves insertion order while allowing O(1) instant lookups    //CHECK-OUT-LATER
+
     private final Map<String, UiComponent> components = new LinkedHashMap<>();
     private PageProfile() {
         System.out.println("---  GLOBAL info is avaliable ---\n====================================\n");
@@ -37,10 +38,20 @@ public class PageProfile {
             throw new IllegalArgumentException("Cannot extend: Component '" + componentName + "' does not exist.");
         }
 
-
+        //CHECK-OUT-LATER
         config.accept(component); // Appends new locators to the existing component
         return this;
     }
+    // --- Print methods for Components ---
+    public void printComponents() {
+        for (UiComponent comp : getComponents().values()) {
+        comp.print();
+        }
+    }
+    public void printComponent(String componentName) {
+        getComponent(componentName).print();
+    }
+
     // --- Standard Getters & Setters ---
     public PageProfile setUrl(String url) {
         this.url = url;
@@ -48,9 +59,18 @@ public class PageProfile {
     }
     public String getUrl() { return url; }
     public Map<String, UiComponent> getComponents() { return components; }
+    public UiComponent getComponent(String componentName) {
+        UiComponent component = this.components.get(componentName);
+
+        if (component == null) {
+            throw new IllegalArgumentException("Cannot extend: Component '" + componentName + "' does not exist.");
+        }
+
+        return component;
+    }
 }
 
-/*
+/* EXAMPLE APPLICATION
 package com.automation.tests;
 import com.automation.core.PageProfile;
 import org.junit.jupiter.api.Test;

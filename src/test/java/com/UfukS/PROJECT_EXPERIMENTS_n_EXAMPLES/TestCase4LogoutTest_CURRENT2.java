@@ -1,49 +1,56 @@
 package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
-import com.GLOBAL_ENUM.CheckCondition;
-import com.GLOBAL_ENUM.LocatorType;
+
+import com.GLOBAL_INFO.PageProfile;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import com.GLOBAL_INFO.INFO_CLASS_PAGE_PROFILE ;
-
-import java.util.List;
 
 
-public class TestCase4LogoutTest_CURRENT {
+
+public class TestCase4LogoutTest_CURRENT2 {
 
     @Test
     public void testLogoutUser() {
 
-        INFO_CLASS_PAGE_PROFILE pageProfile_HomePage = new INFO_CLASS_PAGE_PROFILE();
+        PageProfile homePage = PageProfile.create()
+                .setUrl("https://myapp.com/home")
+                .requireAll("HomePage_Natural", c -> c
+                        .xpath("//a[1]")
+                        .xpath("//a[2]")
+                )
+                .requireAny("Login_Button", c -> c
+                        .xpath("btn-login")
+                        //.css(".login-wrapper")
+                );
 
-        pageProfile_HomePage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("HomePage_Natural", CheckCondition.ALL )) ;
-        List<INFO_CLASS_PAGE_PROFILE.Page_search_Pair> HomePage_HomePage_Natural =  pageProfile_HomePage.GetCorrectPair("HomePage_Natural");
-        HomePage_HomePage_Natural.add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//a[1]"));// the img
-        HomePage_HomePage_Natural.add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//a[2]"));// the orange home icon
-
-        //------------
-        pageProfile_HomePage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("Login_Button", CheckCondition.ANY )) ;
-        pageProfile_HomePage.GetCorrectPair("Login_Button").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//li[1]"));
-        //------------
-        pageProfile_HomePage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("HomePage_AfterLogin", CheckCondition.ANY )) ;
-        pageProfile_HomePage.GetCorrectPair("HomePage_AfterLogin").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//li[2]"));
-
-        //------------------------------------------------------------------------------------------------------------
-        INFO_CLASS_PAGE_PROFILE pageProfile_LoginPage = new INFO_CLASS_PAGE_PROFILE();
-
-        pageProfile_LoginPage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("LoginPage_Natural", CheckCondition.ALL )) ;
-        pageProfile_LoginPage.GetCorrectPair("LoginPage_Natural").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//div[1]"));
-        //------------
-        pageProfile_LoginPage.PageIdentifiers.add(new INFO_CLASS_PAGE_PROFILE.PageIdentifier("LoginPage_FORM_is_present", CheckCondition.ALL )) ;
-        pageProfile_LoginPage.GetCorrectPair("LoginPage_FORM_is_present").add(new INFO_CLASS_PAGE_PROFILE.Page_search_Pair(LocatorType.XPATH,"//div[2]"));
+        homePage.requireAny("HomePage_AfterLogin", c -> c
+                .xpath("//li[2]")
+                //.id("user-avatar")
+        );
+        homePage.extend("Login_Button", c -> c
+                .xpath("//button[@class='mobile-login-btn']")
+                //.name("loginSubmit")
+        );
+        //-------
+        PageProfile loginPage = PageProfile.create()
+                .setUrl("a")
+                .requireAll("LoginPage_Natural",c -> c
+                        .xpath("//bc")
+                );
 
         //-----------------------------------------------------------------------------------------------------------------------------------------------------
 
 
+        System.out.println("---  print all ---\n====================================\n");
+        homePage.printComponents();
+        System.out.println("---  ============---\n====================================\n");
 
+        loginPage.printComponent("LoginPage_Natural");
+        //loginPage.printComponent("asdasd");
+        System.out.println("---  ============---\n====================================\n");
 
 
         //-----------------------------------------------------------------------------------------------------------------------------------------------------

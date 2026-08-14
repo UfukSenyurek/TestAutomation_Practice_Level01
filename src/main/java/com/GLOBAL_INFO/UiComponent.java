@@ -44,4 +44,50 @@ public class UiComponent {
     public String getName() { return name; }
     public CheckCondition getCondition() { return condition; }
     public List<Locator> getLocators() { return locators; }
+
+    // --- Print Methods ---
+    public void print() {
+        System.out.printf("UiComponent[name=%s]%n", name);
+        System.out.printf("  Condition : %s%n", condition == null ? "null" : condition);
+
+        System.out.println("  Locators:");
+        if (locators.isEmpty()) {
+            System.out.println("    (none)");
+        } else {
+            for (Locator l : locators) {
+                // If Locator overrides toString() we use it.
+                // Otherwise, we fall back to a type/value representation.
+                String representation = l.toString();
+                if (representation == null || representation.isEmpty()) {
+                    representation = String.format("%s: %s",
+                            // we use reflection in case needed fields aren't public,
+                            // but usually your Locator will expose getType()/getValue().
+                            getLocatorFieldValue(l, "type"),
+                            getLocatorFieldValue(l, "value"));
+                }
+                System.out.println("    - " + representation);
+            }
+        }
+    }
+    //CHECK-OUT-LATER
+    private String getLocatorFieldValue(Locator l, String fieldName) {
+        try {
+            java.lang.reflect.Field f = l.getClass().getDeclaredField(fieldName);
+            f.setAccessible(true);
+            Object val = f.get(l);
+            return val == null ? "null" : val.toString();
+        } catch (Exception e) {
+            return "??";
+        }
+    }
+    //CHECK-OUT-LATER
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("UiComponent[name=").append(name)
+                .append(", condition=").append(condition)
+                .append(", locators=").append(locators).append(']');
+        return sb.toString();
+    }
+
 }
