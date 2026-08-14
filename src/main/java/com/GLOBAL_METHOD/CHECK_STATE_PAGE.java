@@ -1,6 +1,19 @@
 package com.GLOBAL_METHOD;
 
+import com.GLOBAL_INFO.PageProfile;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
 public class CHECK_STATE_PAGE {
+
+    public boolean CHECK_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent) {
+
+
+        driver.findElement(By.xpath("//img[@alt='Website for automation practice']")).isDisplayed() ; // STEP 03_v2
+
+        return true;
+    }
+
 }
 
 /*
