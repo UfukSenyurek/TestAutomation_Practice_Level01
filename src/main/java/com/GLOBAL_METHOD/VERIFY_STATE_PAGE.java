@@ -9,19 +9,19 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class CHECK_STATE_PAGE {
+public class VERIFY_STATE_PAGE {
 
-    public boolean CHECK_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent ) {
-        return CHECK_STATE_PAGE (driver,thePage,desiredIdentifierComponent,false,false,false);
+    public boolean VERIFY_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent ) {
+        return VERIFY_STATE_PAGE (driver,thePage,desiredIdentifierComponent,false,false,false);
     }
-    public boolean CHECK_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent ,Boolean usePreExistingWebElement, Boolean updatePreExistingWebElement) {
-        return CHECK_STATE_PAGE (driver,thePage,desiredIdentifierComponent,usePreExistingWebElement,updatePreExistingWebElement,false);
+    public boolean VERIFY_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent ,Boolean usePreExistingWebElement, Boolean updatePreExistingWebElement) {
+        return VERIFY_STATE_PAGE (driver,thePage,desiredIdentifierComponent,usePreExistingWebElement,updatePreExistingWebElement,false);
     }
     // NOTE usePreExistingWebElement makes use of the preexisting webelements if some not present finds the missing ones
     // to use yet it wont update them to be further present and if it finds a preset one to be false it won't
     // correct it hold and catch fire
     // NOTE updatePreExistingWebElement this one both creates missing webElements in the presets and
-    public boolean CHECK_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent, Boolean usePreExistingWebElement,  Boolean updatePreExistingWebElement, boolean printWebElementUpdates ) {
+    public boolean VERIFY_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent, Boolean usePreExistingWebElement,  Boolean updatePreExistingWebElement, boolean printWebElementUpdates ) {
 
         UiComponent theComponent = thePage.getComponent("desiredIdentifierComponent");
 
