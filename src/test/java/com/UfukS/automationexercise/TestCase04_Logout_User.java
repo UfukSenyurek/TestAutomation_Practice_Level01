@@ -22,7 +22,7 @@ public class TestCase04_Logout_User {
     private final String userMailPassWord = "ufukSenyurek";
     @BeforeEach
     public void setUp() {
-        System.out.println("--- TEST CASE : Login_User_with_correct_email_and_password initiating ---");
+        System.out.println("--- TEST CASE : Logout_User initiating ---");
 
 
         ChromeOptions options = new ChromeOptions();

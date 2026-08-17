@@ -26,7 +26,7 @@ public class TestCase03_Login_User_with_incorrect_email_and_password {
 
     @BeforeEach
     public void setUp() {
-        System.out.println("--- TEST CASE : Login_User_with_correct_email_and_password initiating ---");
+        System.out.println("--- TEST CASE : Login_User_with_incorrect_email_and_password initiating ---");
 
 
         ChromeOptions options = new ChromeOptions();
