@@ -5,11 +5,11 @@ import org.openqa.selenium.WebElement;
 //CHECK-OUT-LATER why a record ?
 import java.util.concurrent.atomic.AtomicReference;
 
-public record Locator(LocatorType type, String value,
+public record Locator(LocatorTypeENUM type, String locatorKeyPath,WebElementTypeENUM webElementType,
                       AtomicReference<WebElement> aquiredWebElementRef) {
 
-    public Locator(LocatorType type, String value) {
-        this(type, value, new AtomicReference<>(null));
+    public Locator(LocatorTypeENUM type, String locatorKeyPath,WebElementTypeENUM webElementType ) {
+        this(type, locatorKeyPath, webElementType, new AtomicReference<>(null));
     }
 
     public void setAquiredWebElement(WebElement we) {

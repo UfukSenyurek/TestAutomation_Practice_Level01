@@ -1,5 +1,5 @@
 package com.GLOBAL_INFO;
-import com.GLOBAL_ENUM.CheckCondition;
+import com.GLOBAL_ENUM.VerifyingCondition;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -19,13 +19,13 @@ public class PageProfile {
     }
     // --- Consumer API for adding and extending ---
     public PageProfile requireAll(String componentName, Consumer<UiComponent> config) {
-        UiComponent component = new UiComponent(componentName, CheckCondition.ALL);
+        UiComponent component = new UiComponent(componentName, VerifyingCondition.ALL);
         config.accept(component);
         this.components.put(componentName, component);
         return this;
     }
     public PageProfile requireAny(String componentName, Consumer<UiComponent> config) {
-        UiComponent component = new UiComponent(componentName, CheckCondition.ANY);
+        UiComponent component = new UiComponent(componentName, VerifyingCondition.ANY);
         config.accept(component);
         this.components.put(componentName, component);
         return this;

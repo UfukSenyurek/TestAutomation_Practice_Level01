@@ -1,7 +1,8 @@
 package com.GLOBAL_INFO;
-import com.GLOBAL_ENUM.CheckCondition;
+import com.GLOBAL_ENUM.VerifyingCondition;
 import com.GLOBAL_ENUM.Locator;
-import com.GLOBAL_ENUM.LocatorType;
+import com.GLOBAL_ENUM.LocatorTypeENUM;
+import com.GLOBAL_ENUM.WebElementTypeENUM;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,11 +10,12 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class UiComponent {
     private final String name;
-    private final CheckCondition condition;
+    private final VerifyingCondition verifyingCondition;
     private final List<Locator> locators = new ArrayList<>();
-    public UiComponent(String name, CheckCondition condition) {
+    public UiComponent(String name, VerifyingCondition condition) {
         this.name = name;
-        this.condition = condition;
+        this.verifyingCondition = condition;
+
     }
     // --- Copy Constructor ---
     public UiComponent(UiComponent original) {
@@ -22,18 +24,18 @@ public class UiComponent {
     public UiComponent(UiComponent original, boolean keepAquiredWebElement) {
         // 1. copy primitive / immutable fields
         this.name        = original.name;          // final field
-        this.condition   = original.condition;     // final field
+        this.verifyingCondition   = original.verifyingCondition;     // final field
 
         // 2. deep‑copy the list of locators
         original.locators.forEach(l -> {
             Locator copy;
             if (keepAquiredWebElement) {
                 // share the same WebElement reference
-                copy = new Locator(l.type(), l.value(),
+                copy = new Locator(l.type(), l.locatorKeyPath(),l.webElementType(),
                         new AtomicReference<>(l.getAquiredWebElement()));
             } else {
                 // do NOT copy the WebElement – start with “null”
-                copy = new Locator(l.type(), l.value());
+                copy = new Locator(l.type(), l.locatorKeyPath(),l.webElementType());
             }
             this.locators.add(copy);
         });
@@ -42,39 +44,39 @@ public class UiComponent {
     // --- Semantic Locator Helpers ---
 
 
-    public UiComponent xpath(String expression) {
-        this.locators.add(new Locator(LocatorType.XPATH, expression));
+    public UiComponent xpath(String expression, WebElementTypeENUM webElementType ) {
+        this.locators.add(new Locator(LocatorTypeENUM.XPATH, expression,webElementType));
         return this;
     }
-    public UiComponent id(String id) {
-        this.locators.add(new Locator(LocatorType.ID, id));
+    public UiComponent id(String id, WebElementTypeENUM webElementType) {
+        this.locators.add(new Locator(LocatorTypeENUM.ID, id,webElementType));
         return this;
     }
-    public UiComponent css(String selector) {
-        this.locators.add(new Locator(LocatorType.CSS, selector));
+    public UiComponent css(String selector, WebElementTypeENUM webElementType) {
+        this.locators.add(new Locator(LocatorTypeENUM.CSS, selector,webElementType));
         return this;
     }
-    public UiComponent name(String nameAttr) {
-        this.locators.add(new Locator(LocatorType.NAME, nameAttr));
+    public UiComponent name(String nameAttr, WebElementTypeENUM webElementType) {
+        this.locators.add(new Locator(LocatorTypeENUM.NAME, nameAttr,webElementType));
         return this;
     }
 
 
-    public UiComponent className(String className) {
-        this.locators.add(new Locator(LocatorType.CLASS_NAME, className));
+    public UiComponent className(String className, WebElementTypeENUM webElementType) {
+        this.locators.add(new Locator(LocatorTypeENUM.CLASS_NAME, className,webElementType));
         return this;
     }
     // --- Getters ---
 
 
     public String getName() { return name; }
-    public CheckCondition getCondition() { return condition; }
+    public VerifyingCondition getCondition() { return verifyingCondition; }
     public List<Locator> getLocators() { return locators; }
 
     // --- Print Methods ---
     public void print() {
         System.out.printf("UiComponent[name=%s]%n", name);
-        System.out.printf("  Condition : %s%n", condition == null ? "null" : condition);
+        System.out.printf("  Condition : %s%n", verifyingCondition == null ? "null" : verifyingCondition);
 
         System.out.println("  Locators:");
         if (locators.isEmpty()) {
@@ -111,7 +113,7 @@ public class UiComponent {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("UiComponent[name=").append(name)
-                .append(", condition=").append(condition)
+                .append(", condition=").append(verifyingCondition)
                 .append(", locators=").append(locators).append(']');
         return sb.toString();
     }

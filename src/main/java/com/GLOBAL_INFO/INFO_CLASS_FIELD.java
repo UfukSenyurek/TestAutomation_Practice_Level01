@@ -1,31 +1,36 @@
 package com.GLOBAL_INFO;
 
-import com.GLOBAL_ENUM.LocatorType;
+import com.GLOBAL_ENUM.Locator;
+import com.GLOBAL_ENUM.WebElementTypeENUM;
+import com.GLOBAL_ENUM.LocatorTypeENUM;
 
 public class INFO_CLASS_FIELD {
+
+    String fieldRefCode ;
     String webPageURL ;
     String fieldName ;
-    LocatorType type;
-    String locatorKeyPath ;
+
+    Locator fieldLocator;
+
     String fieldValue;
     boolean isAdditive;
 
 
 
     public INFO_CLASS_FIELD
-            (String webPageURL,String fieldName, LocatorType type ,String keyPath, String fieldValue, boolean isAdditive)
+            (String fieldRefCode, String webPageURL, String fieldName, LocatorTypeENUM locatorType , String locatorKeyPath, WebElementTypeENUM formFieldType, String fieldValue, boolean isAdditive)
     {
+        this.fieldRefCode = fieldRefCode;
         this.webPageURL=webPageURL;
         this.fieldName = fieldName;
-        this.type = type;
-        this.locatorKeyPath = keyPath;
+        this.fieldLocator = new Locator(locatorType, locatorKeyPath,formFieldType);
+        //---------
         this.fieldValue = fieldValue;
         this.isAdditive = isAdditive;
 
     }
 
-    public INFO_CLASS_FIELD(String webPageURL, String fieldName, LocatorType type, String keyPath, String fieldValue) {
-
-        this(webPageURL,fieldName,type,keyPath,fieldValue,false);
+    public INFO_CLASS_FIELD(String fieldRefCode, String webPageURL, String fieldName, LocatorTypeENUM locatorType, String locatorKeyPath, WebElementTypeENUM formFieldType, String fieldValue) {
+        this(fieldRefCode,webPageURL,fieldName,locatorType, locatorKeyPath,formFieldType, fieldValue,false);
     }
 }

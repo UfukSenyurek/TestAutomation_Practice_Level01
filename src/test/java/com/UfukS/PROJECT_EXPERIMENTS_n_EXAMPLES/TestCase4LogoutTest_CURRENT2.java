@@ -1,6 +1,7 @@
 package com.UfukS.PROJECT_EXPERIMENTS_n_EXAMPLES;
 
 
+import com.GLOBAL_ENUM.WebElementTypeENUM;
 import com.GLOBAL_INFO.PageProfile;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -18,27 +19,27 @@ public class TestCase4LogoutTest_CURRENT2 {
         PageProfile homePage = PageProfile.create()
                 .setUrl("https://myapp.com/home")
                 .requireAll("HomePage_Natural", c -> c
-                        .xpath("//a[1]")
-                        .xpath("//a[2]")
+                        .xpath("//a[1]", WebElementTypeENUM.FIELD   )
+                        .xpath("//a[2]", WebElementTypeENUM.FIELD )
                 )
                 .requireAny("Login_Button", c -> c
-                        .xpath("btn-login")
+                        .xpath("btn-login", WebElementTypeENUM.FIELD )
                         //.css(".login-wrapper")
                 );
 
         homePage.requireAny("HomePage_AfterLogin", c -> c
-                .xpath("//li[2]")
+                .xpath("//li[2]", WebElementTypeENUM.FIELD )
                 //.id("user-avatar")
         );
         homePage.extend("Login_Button", c -> c
-                .xpath("//button[@class='mobile-login-btn']")
+                .xpath("//button[@class='mobile-login-btn']", WebElementTypeENUM.FIELD )
                 //.name("loginSubmit")
         );
         //-------
         PageProfile loginPage = PageProfile.create()
                 .setUrl("a")
                 .requireAll("LoginPage_Natural",c -> c
-                        .xpath("//bc")
+                        .xpath("//bc", WebElementTypeENUM.FIELD )
                 );
 
         //-----------------------------------------------------------------------------------------------------------------------------------------------------

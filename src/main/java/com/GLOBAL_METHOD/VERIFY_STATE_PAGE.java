@@ -1,8 +1,8 @@
 package com.GLOBAL_METHOD;
 
-import com.GLOBAL_ENUM.CheckCondition;
+import com.GLOBAL_ENUM.VerifyingCondition;
 import com.GLOBAL_ENUM.Locator;
-import com.GLOBAL_ENUM.LocatorType;
+import com.GLOBAL_ENUM.LocatorTypeENUM;
 import com.GLOBAL_INFO.PageProfile;
 import com.GLOBAL_INFO.UiComponent;
 import org.openqa.selenium.By;
@@ -131,11 +131,11 @@ public class VERIFY_STATE_PAGE {
 
                 }
             }
-            if ( hasElenemet==false & theComponent.getCondition()== CheckCondition.ALL  ){
+            if ( hasElenemet==false & theComponent.getCondition()== VerifyingCondition.ALL  ){
                 System.out.printf("ERROR NOT ALL LOCATORS ARE IS_DISPLAYED");
                 return  false;
             }
-            if (hasElenemet == true & (theComponent.getCondition()== CheckCondition.ANY )){
+            if (hasElenemet == true & (theComponent.getCondition()== VerifyingCondition.ANY )){
                 System.out.printf("SUCCESS ANY ONE LOCATORS IS IS_DISPLAYED");
                 return  true;
             }
@@ -176,7 +176,7 @@ public class VERIFY_STATE_PAGE {
     }
 
     private WebElement findWebElementByType(WebDriver driver,
-                                            LocatorType locatorType,
+                                            LocatorTypeENUM locatorType,
                                             String searchValue) {
         switch (locatorType) {
             case XPATH:

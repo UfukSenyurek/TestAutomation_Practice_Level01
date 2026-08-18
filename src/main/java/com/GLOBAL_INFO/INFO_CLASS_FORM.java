@@ -1,6 +1,7 @@
 package com.GLOBAL_INFO;
 
-import com.GLOBAL_ENUM.LocatorType;
+import com.GLOBAL_ENUM.WebElementTypeENUM;
+import com.GLOBAL_ENUM.LocatorTypeENUM;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,16 +11,16 @@ public class INFO_CLASS_FORM { //TO-DO THIS SCHEMA TAKING SHOULDN'T GIVE ACTUAL 
     String theNameOfTheFrom;
     List<INFO_CLASS_FIELD> FormFieldElements = new ArrayList<>();
 
-    public INFO_CLASS_FORM (String FormSCHEMAID )
+    public INFO_CLASS_FORM (String FormSCHEMACODE )
     {
-         if (FormSCHEMAID == "LOGINpage_LogIn_SCHEMA")
+         if (FormSCHEMACODE == "LOGINpage_LogIn_SCHEMA")
          {
              this.FormFieldElements = new LOGINpage_LogIn_SCHEMA_DATAEXAMPLE ().FormFieldElements;
          }
-         else if (FormSCHEMAID == "LOGINpage_SignUp_SCHEMA") {
+         else if (FormSCHEMACODE == "LOGINpage_SignUp_SCHEMA") {
              this.FormFieldElements = new LOGINpage_SignUp_SCHEMA_DATAEXAMPLE ().FormFieldElements;
          }
-         else if (FormSCHEMAID == "SIGNUPpage_CreateAccount_SCHEMA") {
+         else if (FormSCHEMACODE == "SIGNUPpage_CreateAccount_SCHEMA") {
              this.FormFieldElements = new SIGNUPpage_CreateAccount_SCHEMA_DATAEXAMPLE ().FormFieldElements;
 
          }
@@ -37,10 +38,10 @@ public class INFO_CLASS_FORM { //TO-DO THIS SCHEMA TAKING SHOULDN'T GIVE ACTUAL 
 
         public void LOGINpage_LogIn_SCHEMA_DATAEXAMPLE()
         {
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","emailAddress",
-                    LocatorType.XPATH, "keyPath", "xx"));
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","passWord",
-                    LocatorType.XPATH, "keyPath", "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","emailAddress",
+                    LocatorTypeENUM.XPATH,  "keyPath", WebElementTypeENUM.FIELD, "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","passWord",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD, "xx"));
         }
 
 
@@ -51,10 +52,10 @@ public class INFO_CLASS_FORM { //TO-DO THIS SCHEMA TAKING SHOULDN'T GIVE ACTUAL 
 
         public void LOGINpage_SignUp_SCHEMA_DATAEXAMPLE()
         {
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","name",
-                    LocatorType.XPATH, "keyPath", "xx"));
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","emailAddress",
-                    LocatorType.XPATH, "keyPath", "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","name",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","emailAddress",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xx"));
         }
 
 // TEST CASES divided by their component steps to asure re-usability and shared process-flow for better maintainability
@@ -66,16 +67,18 @@ public class INFO_CLASS_FORM { //TO-DO THIS SCHEMA TAKING SHOULDN'T GIVE ACTUAL 
 
         public void SIGNUPpage_CreateAccount_SCHEMA_DATAEXAMPLE()
         {
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","UserCredential_Title",
-                    LocatorType.XPATH, "keyPath", "MALE"));
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","name",
-                    LocatorType.XPATH, "keyPath", "xx"));
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","emailAddress",
-                    LocatorType.XPATH, "keyPath", "xxx"));
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","passWord",
-                    LocatorType.XPATH, "keyPath", "xx"));
-            FormFieldElements.add(new INFO_CLASS_FIELD("url","dateOfBirth",
-                    LocatorType.XPATH, "keyPath", "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","UserCredential_Title",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "MALE"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","name",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","emailAddress",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xxx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","passWord",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","dateOfBirth",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xx"));
+            FormFieldElements.add(new INFO_CLASS_FIELD("fieldRefCode","url","dateOfBirth",
+                    LocatorTypeENUM.XPATH, "keyPath", WebElementTypeENUM.FIELD,  "xx"));
             // TO-DO form date will be added
         }
 

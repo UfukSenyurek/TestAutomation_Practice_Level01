@@ -1,6 +1,6 @@
 package com.GLOBAL_ENUM;
 
-public enum LocatorType {
+public enum LocatorTypeENUM {
     XPATH,
     ID,
     CSS,
