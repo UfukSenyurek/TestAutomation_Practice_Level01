@@ -71,20 +71,20 @@ public class VERIFY_STATE_PAGE {
                 if (usePreExistingWebElement)
                 {
                     System.out.printf("THE PRESET FOR THE WEB-ELEMENT WERE FALSE – %s:%s → %s%n",
-                            loc.type(), loc.value(),
+                            loc.type(), loc.locatorKeyPath(),
                             loc.getAquiredWebElement() /* .getTagName() … */);
 
 
                     // Checks for a new element search as a safeguarding operation
-                    newWebElement= findWebElementByType(driver,loc.type(),loc.value()) ;
+                    newWebElement= findWebElementByType(driver,loc.type(),loc.locatorKeyPath()) ;
 
                     if (! (loc.getAquiredWebElement().equals(newWebElement) ) )
                     {
                         System.out.printf("THE PRESET ELEMENT IS NOT SAME WITH THE NEWLY FOUND ONE, OLD ONE: – %s:%s → %s%n",
-                                loc.type(), loc.value(),
+                                loc.type(), loc.locatorKeyPath(),
                                 loc.getAquiredWebElement()/* .getTagName() … */);
                         System.out.printf("NEWLY FOUND ONE: – %s:%s → %s%n",
-                                loc.type(), loc.value(),
+                                loc.type(), loc.locatorKeyPath(),
                                 newWebElement/* .getTagName() … */);
                     }
 
@@ -94,7 +94,7 @@ public class VERIFY_STATE_PAGE {
                     {
 
                         System.out.printf("THE CORRECT FOR THE WEB-ELEMENT BEEN FOUND AND IS_DISPLAYED – %s:%s → %s%n",
-                                loc.type(), loc.value(),
+                                loc.type(), loc.locatorKeyPath(),
                                 newWebElement/* .getTagName() … */);
 
                         if(updatePreExistingWebElement)
@@ -103,7 +103,7 @@ public class VERIFY_STATE_PAGE {
                             loc.setAquiredWebElement(newWebElement );
                             System.out.printf("THE NEW ELEMENT ACCEPTED usePreExistingWebElement var is true  AND " +
                                             "THE OLD WEB-ELEMENT GET UPDATED WITH THE NEW ONE – %s:%s → %s%n",
-                                    loc.type(), loc.value(),
+                                    loc.type(), loc.locatorKeyPath(),
                                     newWebElement/* .getTagName() … */);
                             hasElenemet = true;
 
@@ -112,7 +112,7 @@ public class VERIFY_STATE_PAGE {
                             System.out.printf("THE NEW ELEMENT FOUND BUT NOT ACCEPTED usePreExistingWebElement var is true " +
                                             "BUT updatePreExistingWebElement is false" +
                                             " – %s:%s → %s%n",
-                                    loc.type(), loc.value(),
+                                    loc.type(), loc.locatorKeyPath(),
                                     newWebElement/* .getTagName() … */);
 
                             hasElenemet = false;
@@ -125,7 +125,7 @@ public class VERIFY_STATE_PAGE {
                     }
                     else if (! (loc.getAquiredWebElement().equals(newWebElement) )){
                         System.out.printf("NEWLY FOUND ONE ALSO DONT WORK : – %s:%s → %s%n",
-                                loc.type(), loc.value(),
+                                loc.type(), loc.locatorKeyPath(),
                                 newWebElement/* .getTagName() … */);
                     }
 
@@ -156,16 +156,16 @@ public class VERIFY_STATE_PAGE {
 
                 if (printWebElementUpdates)
                     System.out.printf("WEBELEMENT IS PRESET – %s:%s → %s%n",
-                        loc.type(), loc.value(),
+                        loc.type(), loc.locatorKeyPath(),
                         loc.getAquiredWebElement() /* .getTagName() … */);
             } else {
-                    loc.setAquiredWebElement(findWebElementByType(driver,loc.type(),loc.value()) );
+                    loc.setAquiredWebElement(findWebElementByType(driver,loc.type(),loc.locatorKeyPath()) );
 
                     if (printWebElementUpdates)
                         System.out.printf("WEBELEMENT IS NOT PRESET – %s:%s → NO ELEMENT%n",
-                            loc.type(), loc.value());
+                            loc.type(), loc.locatorKeyPath());
                         System.out.printf("NEW WEBELEMENT IS FINDED SET FOR THE FIRST TIME – %s:%s → %s%n",
-                            loc.type(), loc.value(),
+                            loc.type(), loc.locatorKeyPath(),
                             loc.getAquiredWebElement() /* .getTagName() … */);
 
             }
