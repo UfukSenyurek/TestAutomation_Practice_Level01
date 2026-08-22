@@ -101,5 +101,18 @@ SPECIAL STUFF
 
 */
 
+    /*
+    .sendKeys() this does add to the current field
+
+       CLICKABLE_SelectOnly,// click action only causes selecting - CANT use .clear()
+    CLICKABLE_AbleToUnSelect,// click action can be use to select and unselect
+    FIELD_Mutable,//.sendKeys() this does add to the current field - .clear() clears the field
+    FIELD_unMutable, // - CANT use .clear() - CANT use .sendkeys()
+    DROPLIST//
+
+
+
+    */
+
 
 }

@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 public class PageProfile {
-    private String url;
+    private String url_page;
 
 
     // LinkedHashMap preserves insertion order while allowing O(1) instant lookups    //CHECK-OUT-LATER
@@ -53,11 +53,11 @@ public class PageProfile {
     }
 
     // --- Standard Getters & Setters ---
-    public PageProfile setUrl(String url) {
-        this.url = url;
+    public PageProfile setUrl_page(String url_page) {
+        this.url_page = url_page;
         return this;
     }
-    public String getUrl() { return url; }
+    public String getUrl_page() { return url_page; }
     public Map<String, UiComponent> getComponents() { return components; }
     public UiComponent getComponent(String componentName) {
         UiComponent component = this.components.get(componentName);

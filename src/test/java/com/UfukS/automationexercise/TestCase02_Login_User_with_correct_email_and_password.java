@@ -55,6 +55,7 @@ public class TestCase02_Login_User_with_correct_email_and_password {
         // Click login page button
         WebElement signupLoginBtn = driver.findElement(By.xpath("//a[contains(text(),'Signup / Login')]"));
         signupLoginBtn.click();
+        
         // Verify Login Page
         WebElement loginHeader = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.xpath("//h2[text()='Login to your account']")));

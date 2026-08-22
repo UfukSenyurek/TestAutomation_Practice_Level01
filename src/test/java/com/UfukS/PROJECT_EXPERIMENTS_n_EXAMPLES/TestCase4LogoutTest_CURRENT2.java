@@ -17,29 +17,29 @@ public class TestCase4LogoutTest_CURRENT2 {
     public void testLogoutUser() {
 
         PageProfile homePage = PageProfile.create()
-                .setUrl("https://myapp.com/home")
+                .setUrl_page("https://myapp.com/home")
                 .requireAll("HomePage_Natural", c -> c
-                        .xpath("//a[1]", WebElementTypeENUM.FIELD   )
-                        .xpath("//a[2]", WebElementTypeENUM.FIELD )
+                        .xpath("//a[1]", WebElementTypeENUM.FIELD_Mutable)
+                        .xpath("//a[2]", WebElementTypeENUM.FIELD_Mutable)
                 )
                 .requireAny("Login_Button", c -> c
-                        .xpath("btn-login", WebElementTypeENUM.FIELD )
+                        .xpath("btn-login", WebElementTypeENUM.FIELD_Mutable)
                         //.css(".login-wrapper")
                 );
 
         homePage.requireAny("HomePage_AfterLogin", c -> c
-                .xpath("//li[2]", WebElementTypeENUM.FIELD )
+                .xpath("//li[2]", WebElementTypeENUM.FIELD_Mutable)
                 //.id("user-avatar")
         );
         homePage.extend("Login_Button", c -> c
-                .xpath("//button[@class='mobile-login-btn']", WebElementTypeENUM.FIELD )
+                .xpath("//button[@class='mobile-login-btn']", WebElementTypeENUM.FIELD_Mutable)
                 //.name("loginSubmit")
         );
         //-------
         PageProfile loginPage = PageProfile.create()
-                .setUrl("a")
+                .setUrl_page("a")
                 .requireAll("LoginPage_Natural",c -> c
-                        .xpath("//bc", WebElementTypeENUM.FIELD )
+                        .xpath("//bc", WebElementTypeENUM.FIELD_Mutable)
                 );
 
         //-----------------------------------------------------------------------------------------------------------------------------------------------------

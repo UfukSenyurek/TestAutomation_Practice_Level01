@@ -18,7 +18,7 @@ public class VERIFY_STATE_PAGE {
         return VERIFY_STATE_PAGE (driver,thePage,desiredIdentifierComponent,usePreExistingWebElement,updatePreExistingWebElement,false);
     }
     // NOTE usePreExistingWebElement makes use of the preexisting webelements if some not present finds the missing ones
-    // to use yet it wont update them to be further present and if it finds a preset one to be false it won't
+    // to use yet it won't update them to be further present and if it finds a preset one to be false it won't
     // correct it hold and catch fire
     // NOTE updatePreExistingWebElement this one both creates missing webElements in the presets and
     public boolean VERIFY_STATE_PAGE (WebDriver driver, PageProfile thePage, String desiredIdentifierComponent, Boolean usePreExistingWebElement,  Boolean updatePreExistingWebElement, boolean printWebElementUpdates ) {

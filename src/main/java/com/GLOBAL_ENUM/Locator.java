@@ -23,4 +23,4 @@ public record Locator(LocatorTypeENUM type, String locatorKeyPath,WebElementType
     public boolean hasAquiredWebElement() {
         return getAquiredWebElement() != null;
     }
-}
+ }

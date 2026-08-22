@@ -1,36 +1,39 @@
 package com.GLOBAL_INFO;
 
 import com.GLOBAL_ENUM.Locator;
+import com.GLOBAL_ENUM.SelectedActionENUM;
 import com.GLOBAL_ENUM.WebElementTypeENUM;
 import com.GLOBAL_ENUM.LocatorTypeENUM;
 
 public class INFO_CLASS_FIELD {
 
-    String fieldRefCode ;
-    String webPageURL ;
-    String fieldName ;
+    String theNameOfTheField ;
+    String RefCode_field ;
 
     Locator fieldLocator;
 
-    String fieldValue;
-    boolean isAdditive;
+    SelectedActionENUM fieldActionValue;
+    String fieldStringValue;
 
 
 
     public INFO_CLASS_FIELD
-            (String fieldRefCode, String webPageURL, String fieldName, LocatorTypeENUM locatorType , String locatorKeyPath, WebElementTypeENUM formFieldType, String fieldValue, boolean isAdditive)
+            (String theNameOfTheField, String RefCode_field, LocatorTypeENUM locatorType , String locatorKeyPath, WebElementTypeENUM formFieldType,  SelectedActionENUM fieldActionValue, String fieldStringValue)
     {
-        this.fieldRefCode = fieldRefCode;
-        this.webPageURL=webPageURL;
-        this.fieldName = fieldName;
+        this.theNameOfTheField = theNameOfTheField;
+        this.RefCode_field = RefCode_field;
+
+        //---------
         this.fieldLocator = new Locator(locatorType, locatorKeyPath,formFieldType);
         //---------
-        this.fieldValue = fieldValue;
-        this.isAdditive = isAdditive;
+        this.fieldActionValue = fieldActionValue;
+        this.fieldStringValue = fieldStringValue;
+
 
     }
 
-    public INFO_CLASS_FIELD(String fieldRefCode, String webPageURL, String fieldName, LocatorTypeENUM locatorType, String locatorKeyPath, WebElementTypeENUM formFieldType, String fieldValue) {
-        this(fieldRefCode,webPageURL,fieldName,locatorType, locatorKeyPath,formFieldType, fieldValue,false);
+    public INFO_CLASS_FIELD(String theNameOfTheField,String RefCode_field, LocatorTypeENUM locatorType, String locatorKeyPath, WebElementTypeENUM formFieldType,  SelectedActionENUM fieldActionValue) {
+        this(theNameOfTheField,RefCode_field,locatorType, locatorKeyPath,formFieldType,fieldActionValue, "STRING VALUE NOT DEFINED");
     }
+
 }
